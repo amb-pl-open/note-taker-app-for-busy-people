@@ -1,0 +1,51 @@
+# Generate the Xcode project with:  brew install xcodegen && xcodegen generate
+name: JotNotes
+options:
+  bundleIdPrefix: com.ambiator
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+targets:
+  JotNotes:
+    type: application
+    platform: iOS
+    sources:
+      - path: JotNotes
+        excludes:
+          - "Fonts/OFL-LICENSE.txt"
+    info:
+      path: JotNotes/Info.plist
+      properties:
+        CFBundleDisplayName: Jot Notes
+        CFBundleShortVersionString: "1.2"
+        CFBundleVersion: "3"
+        UILaunchScreen:
+          UIColorName: AccentColor
+        UIApplicationSupportsIndirectInputEvents: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIAppFonts:
+          - reading_regular.ttf
+          - reading_bold.ttf
+          - mono_regular.ttf
+        NSMicrophoneUsageDescription: Jot Notes listens only while you dictate, to turn your speech into text.
+        NSSpeechRecognitionUsageDescription: Your speech is converted to text so you can dictate notes.
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ambiator.jotnotes
+        PRODUCT_NAME: JotNotes
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_STYLE: Automatic
+        MARKETING_VERSION: "1.2"
+        CURRENT_PROJECT_VERSION: "3"

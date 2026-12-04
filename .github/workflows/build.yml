@@ -1,0 +1,56 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Android build tools (no Gradle needed)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq aapt apksigner dalvik-exchange zipalign android-sdk-platform-23 openjdk-17-jdk-headless
+      - name: Restore release key (optional secret)
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then echo "$KS_B64" | base64 -d > android/jot-release.jks; fi
+      - name: Build APK
+        env:
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS || 'jotnotes' }}
+        run: ./android/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JotNotes-android
+          path: android/build/JotNotes.apk
+
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          cd ios && xcodegen generate
+      - name: Build for simulator (compile check)
+        run: |
+          cd ios
+          xcodebuild -project JotNotes.xcodeproj -scheme JotNotes -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build | tail -40
+          exit ${PIPESTATUS[0]}
+      - name: Build unsigned device app (.ipa for sideloading)
+        run: |
+          cd ios
+          xcodebuild -project JotNotes.xcodeproj -scheme JotNotes -configuration Release -sdk iphoneos \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | tail -20
+          mkdir -p Payload && cp -R build/Build/Products/Release-iphoneos/JotNotes.app Payload/
+          zip -qr JotNotes-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JotNotes-ios-unsigned
+          path: ios/JotNotes-unsigned.ipa
