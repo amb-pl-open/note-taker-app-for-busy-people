@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/amb-pl-open/jot-notes/actions/workflows/build.yml"><img alt="Build" src="https://github.com/amb-pl-open/jot-notes/actions/workflows/build.yml/badge.svg"></a>
-  <a href="https://github.com/amb-pl-open/jot-notes/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/amb-pl-open/jot-notes?color=2F6F5E"></a>
+  <a href="https://github.com/amb-pl-open/note-taker-app-for-busy-people/actions/workflows/build.yml"><img alt="Build" src="https://github.com/amb-pl-open/note-taker-app-for-busy-people/actions/workflows/build.yml/badge.svg"></a>
+  <a href="https://github.com/amb-pl-open/note-taker-app-for-busy-people/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/amb-pl-open/note-taker-app-for-busy-people?color=2F6F5E"></a>
   <img alt="Android 6.0+" src="https://img.shields.io/badge/Android-6.0%2B-3DDC84?logo=android&logoColor=white">
   <img alt="iOS 16+" src="https://img.shields.io/badge/iOS-16%2B-000000?logo=apple&logoColor=white">
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-blue"></a>
@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/amb-pl-open/jot-notes/releases/latest"><b>⬇ Download for Android</b></a> ·
+  <a href="https://github.com/amb-pl-open/note-taker-app-for-busy-people/releases/latest"><b>⬇ Download for Android</b></a> ·
   <a href="#ios">Build for iOS</a> ·
   <a href="#features">Features</a> ·
   <a href="CHANGELOG.md">What's new</a>
@@ -86,7 +86,7 @@ No account, analytics or ads. Notes never leave your phone unless you share them
 ## Install
 
 ### Android
-1. Download the APK from **[Releases](https://github.com/amb-pl-open/jot-notes/releases/latest)**.
+1. Download the APK from **[Releases](https://github.com/amb-pl-open/note-taker-app-for-busy-people/releases/latest)**.
 2. Open it on your phone and allow *Install unknown apps* if asked.
 
 Requires Android 6.0 or later. Voice-to-text uses the Google speech service. Download an offline language in the Google app if you want it to work without internet.
@@ -128,7 +128,7 @@ More detail is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 - [ ] Optional: keep the audio alongside voice notes
 - [ ] F-Droid / App Store listings
 
-Ideas are welcome. Please [open an issue](https://github.com/amb-pl-open/jot-notes/issues/new/choose).
+Ideas are welcome. Please [open an issue](https://github.com/amb-pl-open/note-taker-app-for-busy-people/issues/new/choose).
 
 ## Contributing
 PRs are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues privately (see [SECURITY.md](SECURITY.md)).

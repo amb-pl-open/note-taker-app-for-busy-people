@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security issue
-    url: https://github.com/amb-pl-open/jot-notes/security/advisories/new
+    url: https://github.com/amb-pl-open/note-taker-app-for-busy-people/security/advisories/new
     about: Please report vulnerabilities privately.
