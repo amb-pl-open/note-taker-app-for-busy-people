@@ -1,0 +1,36 @@
+name: Bug report
+description: Something isn't working as expected
+labels: [bug]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [Android, iOS, Both]
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      placeholder: "1.2.0"
+  - type: input
+    id: device
+    attributes:
+      label: Phone and OS version
+      placeholder: "Pixel 8, Android 15 / iPhone 15, iOS 18.1"
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Notes & editing, Checklists, Voice-to-text, Voice language, Sharing, Display & fonts, Other]
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Steps to reproduce, what you expected, and what you saw. Screenshots help.
+    validations: { required: true }
+  - type: input
+    id: lang
+    attributes:
+      label: Voice language (if relevant)
+      placeholder: "Phone default (English, India) / te-IN / hi-IN"
